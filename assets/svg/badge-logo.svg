@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Badge-logo</title>
+  <circle cx="32" cy="32" r="30" fill="#283a30"/>
+  <circle cx="32" cy="32" r="25" fill="none" stroke="#f7f4ed" stroke-width="1.5" stroke-dasharray="2 3"/>
+  <path d="M32 13L37 26L51 27L40 36L44 50L32 42L20 50L24 36L13 27L27 26Z" fill="#f7f4ed"/>
+</svg>

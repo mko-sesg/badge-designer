@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#283a30">
+  <title>Badge-værkstedet | Design din egen badge</title>
+  <link rel="icon" href="assets/svg/badge-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#start">
+      <img src="assets/svg/badge-logo.svg" alt="" width="42" height="42">
+      Badge-værkstedet
+    </a>
+    <nav aria-label="Hovednavigation">
+      <a href="#design">Design</a>
+      <a href="#film">Se filmen</a>
+    </nav>
+  </header>
+  <main id="start">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>Design din<br>egen badge.</h1>
+        <p>Vælg farve og symbol. Se dit personlige design med det samme.</p>
+        <a class="button" href="#design">Start dit design</a>
+      </div>
+      <!-- Bitmap: et originalt digitalt produkt-mockup i WebP. -->
+      <img class="product-photo" src="assets/images/badge-produkt.webp" alt="Digital illustration af to runde badges på en lys træoverflade" width="1200" height="800">
+    </section>
+    <section class="design" id="design">
+      <div>
+        <h2>Din badge</h2>
+        <p>Vælg en farve og et symbol nedenfor.</p>
+        <fieldset>
+          <legend>Farve</legend>
+          <div class="choices" id="colors">
+            <button type="button" class="swatch" data-color="#283a30" data-name="Skovgrøn" aria-pressed="true" style="--swatch:#283a30">Skovgrøn</button>
+            <button type="button" class="swatch" data-color="#73836c" data-name="Salvie" aria-pressed="false" style="--swatch:#73836c">Salvie</button>
+            <button type="button" class="swatch" data-color="#b76b48" data-name="Terrakotta" aria-pressed="false" style="--swatch:#b76b48">Terrakotta</button>
+            <button type="button" class="swatch" data-color="#2563eb" data-name="Blå" aria-pressed="false" style="--swatch:#2563eb">Blå</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Symbol</legend>
+          <div class="choices" id="symbols">
+            <button type="button" data-symbol="star" aria-pressed="true">Stjerne</button>
+            <button type="button" data-symbol="heart" aria-pressed="false">Hjerte</button>
+            <button type="button" data-symbol="bolt" aria-pressed="false">Lyn</button>
+          </div>
+        </fieldset>
+        <button type="button" id="rotate" class="secondary">Rotér 30°</button>
+        <p id="status" role="status">Skovgrøn · Stjerne · 0°</p>
+      </div>
+      <div class="preview">
+        <!-- Inline SVG: JavaScript kan ændre enkelte elementer direkte. -->
+        <svg id="badge" viewBox="0 0 300 300" role="img" aria-labelledby="badgeTitle">
+          <title id="badgeTitle">Din badge med valgt farve og symbol</title>
+          <circle cx="150" cy="150" r="132" fill="#ddd6c7"/>
+          <circle id="badgeColor" cx="150" cy="150" r="127" fill="#283a30"/>
+          <circle cx="150" cy="150" r="108" fill="none" stroke="#f7f4ed" stroke-width="2" stroke-dasharray="3 7"/>
+          <g id="symbol" fill="#f7f4ed">
+            <path id="star" d="M150 66L171 123L232 126L184 163L201 222L150 188L99 222L116 163L68 126L129 123Z"/>
+            <path id="heart" d="M150 225C101 188 63 154 76 112C89 72 133 80 150 110C167 80 211 72 224 112C237 154 199 188 150 225Z" style="display:none"/>
+            <path id="bolt" d="M166 64L95 158H145L133 236L209 128H159Z" style="display:none"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+    <section id="film" class="film">
+      <div>
+        <h2>Fra idé til udtryk</h2>
+        <p>Se en kort, original produktanimation på seks sekunder. Prøv at afspille og pause filmen med JavaScript-knappen.</p>
+        <button type="button" id="videoButton" class="button">Afspil video</button>
+        <p id="videoStatus" role="status">Klar til afspilning.</p>
+      </div>
+      <video id="productVideo" controls playsinline preload="metadata" poster="assets/images/video-poster.webp" aria-label="Kort lydløs produktanimation">
+        <source src="assets/video/produktfilm.mp4" type="video/mp4">
+        Din browser understøtter ikke videoelementet.
+      </video>
+    </section>
+  </main>
+  <footer>Undervisningsprojekt · HTML, CSS, SVG og JavaScript</footer>
+<script src="js/app.js" defer></script>
+</body>
+</html>
